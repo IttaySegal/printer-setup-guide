@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your new Epson printer: from the box to printing over Wi-Fi</title>
+<style>
+:root{--fs:23px;--ink:#1d1d1f;--muted:#555;--bg:#fbf8f3;--card:#fff;--accent:#0b5cb8;--ok:#1a7f37;--warn:#a85400;--hl:#ffb300;--line:#e3dccf}
+html{font-size:var(--fs)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,Arial,sans-serif;line-height:1.5}
+header.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:2px solid var(--line);display:flex;gap:.5rem;align-items:center;padding:.45rem 1rem;flex-wrap:wrap}
+header.top h1{font-size:.95rem;margin:0;flex:1;min-width:12rem}
+.tb{font:inherit;font-size:.75rem;padding:.3rem .7rem;border-radius:.5rem;border:2px solid #cfc7b8;background:#fff;cursor:pointer;color:var(--ink)}
+.tb:hover{border-color:var(--accent)}
+#timer{display:none;position:sticky;top:3.1rem;z-index:19;background:#fff1c2;border-bottom:3px solid var(--hl);padding:.5rem 1rem;font-weight:700;text-align:center;font-size:1.05rem}
+#timer.show{display:block}
+#timer.fin{background:#dff3e4;border-color:var(--ok)}
+#timer .t{font-size:1.4rem;font-variant-numeric:tabular-nums;margin:0 .4rem}
+main{max-width:1000px;margin:0 auto;padding:1rem 1rem 7rem}
+.step{display:none}
+.step.active{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.step h2{font-size:1.55rem;line-height:1.25;margin:.2rem 0 .6rem}
+.kicker{color:var(--accent);font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}
+p{margin:.5rem 0}
+.do{background:#fff;border-left:8px solid var(--accent);padding:.8rem 1rem;border-radius:.5rem;margin:1rem 0;font-size:1.1rem;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.do b{color:var(--accent)}
+.do ol{margin:.3rem 0;padding-left:1.4rem}.do li{margin:.35rem 0}
+.tip{background:#eaf5ec;border-left:8px solid var(--ok);padding:.7rem 1rem;border-radius:.5rem;margin:1rem 0}
+.warn{background:#fff2e0;border-left:8px solid var(--warn);padding:.7rem 1rem;border-radius:.5rem;margin:1rem 0}
+.demo{background:var(--card);border:2px solid var(--line);border-radius:1rem;padding:1rem;margin:1rem 0}
+.demo .cap{min-height:2.8em;font-size:1.05rem;font-weight:600;margin:.7rem 0;padding:.5rem .8rem;background:#f4f1ea;border-radius:.6rem}
+.demo .cap .stepn{display:inline-block;background:var(--accent);color:#fff;border-radius:1rem;padding:0 .55rem;font-size:.8rem;margin-right:.4rem;vertical-align:middle}
+.ctrls{display:flex;gap:.6rem;flex-wrap:wrap}
+.big{font:inherit;font-size:.95rem;font-weight:700;padding:.6rem 1.2rem;border-radius:.8rem;border:none;cursor:pointer;background:var(--accent);color:#fff}
+.big:hover{filter:brightness(1.1)}
+.big.alt{background:#fff;color:var(--accent);border:3px solid var(--accent)}
+.big.green{background:var(--ok)}
+.dlbtn{display:inline-block;text-decoration:none;font-size:1.1rem;padding:.9rem 1.5rem}
+.big.small{font-size:.8rem;padding:.45rem .8rem;font-weight:600}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.2rem 0}
+.choice button{font:inherit;text-align:left;padding:1rem 1.2rem;border-radius:1rem;border:3px solid var(--accent);background:#fff;cursor:pointer;color:var(--ink)}
+.choice button:hover{background:#eef4fc}
+.choice button strong{display:block;font-size:1.2rem;color:var(--accent);margin-bottom:.3rem}
+@media (max-width:700px){.choice{grid-template-columns:1fr}}
+ul.check{list-style:none;padding:0}
+ul.check li{margin:.55rem 0}
+ul.check label{display:flex;gap:.7rem;align-items:flex-start;cursor:pointer}
+ul.check input{width:1.4rem;height:1.4rem;margin-top:.2rem;flex:none;accent-color:var(--ok)}
+.parts{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem;margin:1rem 0}
+.parts div{background:#fff;border:2px solid var(--line);border-radius:.8rem;padding:.7rem .9rem;font-size:.9rem}
+.parts b{display:block;color:var(--accent);font-size:1rem}
+@media (max-width:700px){.parts{grid-template-columns:1fr}}
+nav.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:2px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:.6rem 1rem;gap:1rem;z-index:20}
+nav.bottom .prog{font-weight:600;color:var(--muted);font-size:.85rem;text-align:center;flex:1}
+nav.bottom .big{min-width:7rem}
+.hidden{visibility:hidden}
+.done-hero{text-align:center;font-size:4rem;margin:.5rem 0}
+
+/* ---------- printer panel drawing ---------- */
+.pwrap{position:relative}
+svg.panel,svg.router,svg.art{width:100%;height:auto;display:block;user-select:none;-webkit-user-select:none;touch-action:none}
+svg.art{max-width:720px;margin:0 auto}
+.panel .press{transition:transform .12s;transform-box:fill-box;transform-origin:center}
+.panel .btn.pressed .press{transform:scale(.86)}
+.panel .bcap{fill:#f7f7f8;stroke:#a7abb1;stroke-width:2.5}
+.panel .btn.pressed .bcap{fill:#d9dbdf}
+.panel .ico{stroke:#333;stroke-width:3.5;fill:none;stroke-linecap:round}
+.panel .lbl{fill:#333;font:600 16px "Segoe UI",Arial,sans-serif;text-anchor:middle}
+.panel .lblS{fill:#ddd;font:600 15px "Segoe UI",Arial,sans-serif}
+.panel .ring{fill:none;stroke:transparent;stroke-width:7}
+.btn{cursor:pointer;outline:none}
+.btn.hl .ring{stroke:#ffcc00;animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{stroke-opacity:.25}}
+.panel .prg{fill:none;stroke:#3dff6e;stroke-width:7;stroke-dasharray:276.46;stroke-dashoffset:276.46;transform:rotate(-90deg);transform-box:fill-box;transform-origin:center}
+.led{--on:#2bd94f;--off:#d4d7db;fill:var(--off);stroke:#9aa0a6;stroke-width:1.5}
+.led.amber{--on:#ff9d1a}
+.led.on{fill:var(--on);filter:drop-shadow(0 0 6px var(--on))}
+.led.blink{animation:blink 1s steps(1,end) infinite}
+.led.altA{animation:blink .8s steps(1,end) infinite}
+.led.altB{animation:blink .8s steps(1,end) infinite;animation-delay:-.4s}
+@keyframes blink{0%{fill:var(--on);filter:drop-shadow(0 0 6px var(--on))}50%{fill:var(--off);filter:none}}
+.fpos{transition:opacity .25s}
+.finger{font-size:64px;transition:transform .18s}
+.fpos.down .finger{transform:translateY(-16px)}
+.sheet{position:absolute;left:50%;top:-10px;transform:translate(-50%,0);background:#fff;border:2px solid #999;border-radius:4px;padding:.3rem .8rem;font-size:.8rem;font-weight:600;box-shadow:0 3px 8px rgba(0,0,0,.2);animation:sheet 3s ease forwards;pointer-events:none}
+@keyframes sheet{0%{opacity:0;transform:translate(-50%,30px)}20%{opacity:1;transform:translate(-50%,0)}85%{opacity:1}100%{opacity:0}}
+
+/* ---------- ink + paper art ---------- */
+.mv{transition:transform 1s ease,opacity .6s ease;transform-box:fill-box;transform-origin:center}
+.mv.slow{transition:transform 3.2s linear,opacity .6s ease}
+.inkfill{transform-box:fill-box;transform-origin:bottom;transition:transform 3.5s ease-in-out}
+.hint{fill:none;stroke:#ffcc00;stroke-width:5;stroke-dasharray:10 7;animation:pulse 1s infinite;opacity:0;transition:opacity .3s}
+.hint.on{opacity:1}
+
+/* ---------- mock computer screens ---------- */
+.screen{position:relative;aspect-ratio:16/10;background:#000;border-radius:.7rem;overflow:hidden;font:15px/1.35 "Segoe UI",Arial,sans-serif;color:#1b1b1b;border:6px solid #2b2b2b}
+.stage{position:absolute;inset:0}
+.mcur{position:absolute;left:60%;top:60%;width:28px;height:28px;z-index:9;pointer-events:none;transition:left .9s ease,top .9s ease}
+.mcur svg{width:28px;height:28px;filter:drop-shadow(1px 2px 2px rgba(0,0,0,.5))}
+.mcur.clk::after{content:"";position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;border:4px solid #ffb300;animation:rip .5s ease-out forwards}
+@keyframes rip{from{transform:scale(.3);opacity:1}to{transform:scale(1.6);opacity:0}}
+.tgt{outline:4px solid var(--hl);outline-offset:3px;animation:tgt 1.1s infinite;cursor:pointer;position:relative;z-index:2}
+@keyframes tgt{50%{outline-color:rgba(255,179,0,.2)}}
+.desk{position:absolute;inset:0;background:linear-gradient(135deg,#3f7fcf,#8cc1f2)}
+.taskbar{position:absolute;left:0;right:0;bottom:0;height:46px;background:rgba(243,243,247,.97);display:flex;justify-content:center;align-items:center;gap:10px}
+.tray{position:absolute;right:10px;top:0;bottom:0;display:flex;align-items:center;gap:6px;font-size:13px}
+.tray .ti{padding:4px 8px;border-radius:6px;display:flex;gap:8px;align-items:center}
+.tbi{width:36px;height:36px;border-radius:7px;display:grid;place-items:center;font-size:20px}
+.chrome{width:22px;height:22px;border-radius:50%;background:conic-gradient(#db4437 0 120deg,#f4b400 0 240deg,#0f9d58 0);position:relative}
+.chrome::after{content:"";position:absolute;inset:6px;border-radius:50%;background:#4285f4;border:2px solid #fff}
+.wl{display:grid;grid-template-columns:1fr 1fr;gap:2px;width:20px;height:20px}
+.wl i{background:#0078d4;border-radius:1px}
+.win{position:absolute;inset:16px 16px 58px 16px;background:#f7f7f7;border-radius:8px;display:flex;flex-direction:column;box-shadow:0 8px 24px rgba(0,0,0,.35);overflow:hidden}
+.wt{height:32px;display:flex;align-items:center;padding:0 12px;font-size:13px;justify-content:space-between;background:#eee}
+.row{background:#fff;border:1px solid #e3e3e3;border-radius:6px;padding:10px 12px;margin:6px 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.wbtn{background:#0067c0;color:#fff;border-radius:5px;padding:5px 14px;white-space:nowrap;display:inline-block}
+.wbtn.gray{background:#e9e9e9;color:#111;border:1px solid #ccc}
+.muted{color:#666;font-size:13px}
+.qs{position:absolute;right:10px;bottom:54px;width:330px;background:#f3f3f3;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.35);padding:14px}
+.qtile{display:inline-flex;flex-direction:column;width:96px;margin:4px;border-radius:6px;overflow:hidden;font-size:12px;text-align:center}
+.qtile .a{background:#0067c0;color:#fff;padding:8px 4px;display:flex;justify-content:space-between}
+.qtile .a.off{background:#fff;color:#111;border:1px solid #ddd}
+.browser{position:absolute;inset:0 0 46px 0;background:#fff;display:flex;flex-direction:column}
+.ctabs{height:30px;background:#dee1e6;display:flex;align-items:flex-end;padding:0 8px}
+.ctab{background:#fff;border-radius:8px 8px 0 0;padding:5px 14px;font-size:12px;width:170px}
+.bbar{height:40px;background:#fff;display:flex;align-items:center;gap:8px;padding:0 10px;flex:none;border-bottom:1px solid #ddd;position:relative}
+.addr{flex:1;background:#f1f3f4;border-radius:18px;height:28px;padding:0 14px;display:flex;align-items:center;color:#222}
+.dlicon{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:16px}
+.typein:empty::before{content:attr(data-ph);color:#999}
+.typein.typing::after{content:"|";animation:blink 1s steps(1) infinite;color:#000}
+.page{flex:1;padding:18px 34px;overflow:hidden}
+.ebar{background:#003399;color:#fff;font-weight:800;padding:8px 14px;border-radius:4px;letter-spacing:.08em;display:inline-block}
+.inbox{border:2px solid #999;border-radius:6px;padding:6px 10px;min-width:220px;display:inline-block;background:#fff}
+.dl{position:absolute;right:10px;top:76px;width:300px;background:#fff;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.3);padding:12px;z-index:3}
+.inst{position:absolute;inset:26px 70px 62px 70px;background:#fff;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.35);display:flex;flex-direction:column;overflow:hidden}
+.inst .ih{background:#003399;color:#fff;padding:8px 14px;font-weight:700}
+.inst .ib{flex:1;padding:14px 18px}
+.inst .if{padding:10px 14px;display:flex;justify-content:flex-end;gap:10px;border-top:1px solid #ddd}
+.opt{border:2px solid #ccc;border-radius:6px;padding:8px 12px;margin:7px 0}
+.uac{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.uac .box{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:380px;background:#1f1f1f;color:#fff;border-radius:8px;padding:16px;border:1px solid #4a4a4a}
+.uac .box .t{font-size:17px;font-weight:600;margin-bottom:10px}
+.uac .bt{display:flex;gap:10px;margin-top:14px}
+.uac .bt span{flex:1;text-align:center;padding:6px;border-radius:4px;background:#3a3a3a}
+.uac .bt span.y{background:#4cc2ff;color:#000}
+.fw{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:430px;background:#fff;border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.45);overflow:hidden}
+.fw .h{background:#eee;padding:8px 12px;font-size:13px}
+.fw .b{padding:14px}
+.toast{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);background:#fff;border-radius:10px;padding:18px 26px;box-shadow:0 8px 30px rgba(0,0,0,.4);font-size:20px;font-weight:700;text-align:center}
+
+/* ---------- mouse practice ---------- */
+.practice{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}
+.pbox{border:4px dashed var(--accent);border-radius:1rem;min-height:8rem;display:grid;place-items:center;text-align:center;font-weight:700;font-size:1.1rem;cursor:pointer;background:#fff;padding:1rem;user-select:none;transition:background .3s}
+.pbox.ok{background:#dff3e4;border-style:solid;border-color:var(--ok);color:var(--ok)}
+@media (max-width:700px){.practice{grid-template-columns:1fr}}
+
+/* ---------- lights decoder ---------- */
+.decoder{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:.5rem;margin-top:.8rem}
+.decoder button{font:inherit;font-size:.8rem;text-align:left;padding:.5rem .7rem;border-radius:.6rem;border:2px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
+.decoder button:hover,.decoder button.on{border-color:var(--accent);background:#eef4fc}
+
+@media print{
+  header.top,nav.bottom,#timer,.ctrls,.choice,.decoder,.noprint,.practice{display:none!important}
+  .step{display:block!important;page-break-after:always}
+  html{font-size:15px}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <h1>🖨️ Your new Epson printer: from the box to printing</h1>
+  <button class="tb" id="smaller" title="Smaller text">A−</button>
+  <button class="tb" id="bigger" title="Bigger text">A+</button>
+  <button class="tb" id="helpBtn">🆘 Something's wrong</button>
+  <button class="tb" id="homeBtn">🏠 Start</button>
+</header>
+<div id="timer"><span class="lead">⏱</span> <span class="t">0:00</span> <span class="msg"></span></div>
+
+<main>
+
+<!-- ================= WELCOME ================= -->
+<section class="step" data-id="welcome">
+  <div class="kicker">Hello! 👋</div>
+  <h2>Let's set up your new printer together, one small step at a time.</h2>
+  <p>Every page shows <b>one</b> thing to do, with a <b>moving picture</b>. Press <b>▶ Show me</b> to watch it again, as many times as you like. There's no hurry.</p>
+  <p>When you finish a page, press the big blue <b>Next ▶</b> button at the bottom of the screen.</p>
+  <div class="parts">
+    <div><b>Part 1 · The printer</b>Unpack it, fill the ink, put in paper. <i>(about 30 minutes)</i></div>
+    <div><b>Part 2 · Connect</b>The computer and printer meet over the Wi-Fi. <i>(about 15 minutes)</i></div>
+  </div>
+  <div class="tip">💡 <b>Have these ready:</b> the printer box, your <b>Wi-Fi password</b>, a pack of A4 paper, an old towel or paper towels, and a damp cloth (for ink drips).</div>
+  <h2 style="margin-top:1.4rem">Is the printer still in its box?</h2>
+  <div class="choice">
+    <button data-go="u1"><strong>📦 Yes, still in the box</strong>Start from the very beginning.</button>
+    <button data-go="c1"><strong>✅ No, it's unpacked, has ink and paper</strong>Skip Part 1 and go straight to the computer.</button>
+  </div>
+</section>
+
+<!-- ================= PART 1: PRINTER ================= -->
+<section class="step" data-id="u1">
+  <div class="kicker">Part 1 · The printer</div>
+  <h2>Unpack the printer and plug it in</h2>
+  <div class="do"><ol>
+    <li>Put the printer in <b>its room</b>, on a steady table, near an electrical socket.</li>
+    <li>Take off <b>all the tape</b> and protective bits: blue or orange tape and pieces of foam or cardboard. Lift the top lid and look inside too.</li>
+    <li>Plug the power cord into the <b>back of the printer</b> and into the <b>wall socket</b>.</li>
+  </ol></div>
+  <div class="demo"><div id="d-u1"></div></div>
+  <div class="warn">⚠️ <b>Don't</b> open the ink bottles yet, and <b>don't</b> connect the printer to the computer with a cable. We'll use Wi-Fi, so no cable is needed.</div>
+</section>
+
+<section class="step" data-id="u2">
+  <div class="kicker">Part 1 · The printer</div>
+  <h2>Fill the ink tanks</h2>
+  <p>The ink tanks are on the <b>right side</b> of the printer. Put a towel under that side first. Ink stains!</p>
+  <div class="do"><ol>
+    <li>Open the <b>ink tank cover</b>, then open the little cap of the <b>black (BK)</b> tank.</li>
+    <li>Hold the black bottle <b>standing up</b> and slowly <b>unscrew its cap</b>. Don't squeeze or shake it.</li>
+    <li>Turn the bottle <b>upside down</b> and push it gently into the black tank's hole. It only fits its own color.</li>
+    <li><b>Wait.</b> The ink flows by itself and <b>stops by itself</b> when the tank is full. Don't squeeze.</li>
+    <li>Take the bottle out, screw its cap back on, and <b>close the tank's little cap</b> firmly.</li>
+    <li>Do the same for the other 3 colors, then close the ink tank cover.</li>
+  </ol></div>
+  <div class="demo"><div id="d-u2"></div></div>
+  <div class="tip">💡 Match each bottle to the <b>colored sticker</b> on the tank. If the ink doesn't flow, lift the bottle out and put it back in once.</div>
+  <div class="warn">⚠️ If ink gets on your skin, wash it with soap and water. Keep the bottles away from children.</div>
+</section>
+
+<section class="step" data-id="u3">
+  <div class="kicker">Part 1 · The printer</div>
+  <h2>Turn it on and let it prepare the ink (11 minutes)</h2>
+  <div class="do"><ol>
+    <li>Press the <b>Power</b> button. Wait until the <b>power</b> button lights up and the <b>ink</b> light (next to the 💧 drop symbol) stays on. The two Wi-Fi lights will take turns flashing. That's normal.</li>
+    <li>Now <b>press and hold</b> the <b>Stop</b> button (on the right: a circle with a ▽ triangle inside) for <b>5 seconds</b>, until the power light starts <b>blinking</b>.</li>
+    <li>The printer now prepares the ink. This takes about <b>11 minutes</b>. Time for a cup of tea ☕.</li>
+  </ol></div>
+  <div class="demo"><div id="d-u3"></div></div>
+  <div class="ctrls noprint" style="margin:1rem 0"><button class="big green" id="inkTimer">⏱ The power light is blinking: start an 11-minute timer</button></div>
+  <div class="warn">⚠️ While the power light blinks: <b>don't</b> unplug the printer, <b>don't</b> turn it off and <b>don't</b> open its front. It's done when the power light <b>stops blinking</b>.</div>
+</section>
+
+<section class="step" data-id="u4">
+  <div class="kicker">Part 1 · The printer</div>
+  <h2>Put in the paper</h2>
+  <div class="do"><ol>
+    <li>On the <b>back top</b> of the printer, flip the small <b>flap</b> (feeder guard) toward you, and lift up the <b>paper support</b>.</li>
+    <li>Slide the two <b>side guides</b> all the way out.</li>
+    <li>Put in about <b>10–20 sheets</b> of A4 paper, <b>short side down</b>, in the <b>middle</b>.</li>
+    <li>Slide the side guides in so they <b>touch</b> the paper (not tight), and flip the flap back.</li>
+    <li>At the <b>front</b>, pull out the <b>paper tray</b> and lift its little <b>stopper</b>, so pages don't fall on the floor.</li>
+  </ol></div>
+  <div class="demo"><div id="d-u4"></div></div>
+  <div class="tip">✅ Part 1 is done! The printer is ready. Next: the computer.</div>
+</section>
+
+<!-- ================= PART 2: CONNECT ================= -->
+<section class="step" data-id="c1">
+  <div class="kicker">Part 2 · Connect</div>
+  <h2>Get Epson's free setup program</h2>
+  <p>Epson has a free program that connects the printer to your Wi-Fi for you. Get it in 2 steps:</p>
+  <div class="do"><b>Step 1:</b> Click this big button. Epson's page for your printer opens in a new tab.
+    <div style="margin:.8rem 0 .2rem"><a class="big green dlbtn" href="https://support.epson.net/setupnavi/?LG2=HE&amp;OSC=WS&amp;MKN=L3256&amp;PINF=setup#P_SWS" target="_blank" rel="noopener">⬇️ Open Epson's download page for my printer</a></div>
+    <b>Step 2:</b> On Epson's page, click the <b>Download</b> button (it may say <b>הורדה</b>). Then follow the moving picture below.</div>
+  <p>Watch what happens after you click the button:</p>
+  <div class="demo"><div id="d-c1"></div></div>
+  <div class="tip">💡 Click the <b>yellow-outlined</b> thing in the picture to move forward at your own pace. The real screens may look a little different, so look for the same words.</div>
+</section>
+
+<section class="step" data-id="c2">
+  <div class="kicker">Part 2 · Connect</div>
+  <h2>Answer the program's questions</h2>
+  <div class="demo"><div id="d-c2"></div></div>
+  <div class="do">The important moment: when it asks how to connect, choose <b>Wireless connection</b> (Wi-Fi). <u>Not</u> USB.</div>
+  <div class="warn">🚶 The computer and the printer are in different rooms. If the program asks you to do something <b>on the printer</b>, leave the computer as it is, walk to the printer, do it, then come back and continue. Nothing will close while you're away.</div>
+  <div class="tip">💡 The program usually finds the Wi-Fi <b>by itself</b>. It only asks for the Wi-Fi name and password if it needs them.</div>
+</section>
+
+<section class="step" data-id="c3">
+  <div class="kicker">Part 2 · Connect</div>
+  <h2>If the program asks you to press printer buttons</h2>
+  <p>Sometimes the program says something like <i>"press the Wi-Fi button"</i> or <i>"turn on Wi-Fi Direct"</i>. If not, just press <b>Next ▶</b>. Choose the one the screen asks for:</p>
+  <div class="demo"><div id="d-c3"></div></div>
+</section>
+
+<section class="step" data-id="c4">
+  <div class="kicker">Part 2 · Connect</div>
+  <h2>Check it worked</h2>
+  <div class="do"><ol>
+    <li>Walk to the printer and look: the <b>Wi-Fi light stays green</b> (not blinking). That means it's connected! 🎉</li>
+    <li>Back at the computer, the program offers a <b>test print</b>. Say yes, and a page comes out in the printer's room.</li>
+    <li>From now on the computer prints to the printer over the Wi-Fi, even though they are in <b>different rooms</b>.</li>
+  </ol></div>
+  <div class="demo"><div id="d-c4"></div></div>
+  <div class="tip">🖨️ To print anything (an email, a recipe): click <b>Print</b>, and choose the printer named <b>EPSON L3250 Series</b>. That's your printer's family name.</div>
+</section>
+
+<!-- ================= DONE ================= -->
+<section class="step" data-id="done">
+  <div class="done-hero">🎉🖨️✅</div>
+  <h2 style="text-align:center">Well done! Your printer is set up and connected to the Wi-Fi.</h2>
+  <p style="text-align:center">You only have to do this once. From now on, choose <b>Print</b> and pick <b>EPSON L3250 Series</b>.</p>
+  <div class="tip">💡 If one day it stops printing: turn the printer off and on with its power button, and check the Wi-Fi light is steady green. If the internet company changes your router, do Part 2 again.</div>
+  <div class="tip">💧 Look at the ink windows on the side now and then. When an ink is near the <b>bottom line</b>, refill it from a new bottle, the same way as in Part 1.</div>
+</section>
+
+<!-- ================= HELP ================= -->
+<section class="step" data-id="help">
+  <div class="kicker">🆘 Help</div>
+  <h2>What are the printer's lights telling me?</h2>
+  <p>Click the description that matches what your printer is doing:</p>
+  <div class="demo"><div id="d-help"></div>
+    <div class="decoder" id="decoder"></div>
+  </div>
+
+  <h2>Other things to try</h2>
+  <div class="demo"><div id="d-help2"></div></div>
+  <ul>
+    <li><b>Restart the router:</b> unplug the Bezeq router's power for 30 seconds, plug it back in, wait 3 minutes, then try Part 2 again.</li>
+    <li><b>A "Windows Security" box popped up?</b> Click <b>Allow</b>. It lets the Epson program talk to the printer.</li>
+    <li><b>Move closer:</b> put the printer nearer the router while setting up.</li>
+    <li><b>Still stuck?</b> Call a family member. Print the <b>network status sheet</b> (above) and keep it by the phone. It helps whoever is helping you.</li>
+  </ul>
+  <div class="warn">🔧 <b>For the family helper:</b> the printer only works on <b>2.4 GHz</b> Wi-Fi. If the Bezeq Be router uses one name for both 2.4 and 5 GHz and setup keeps failing, check in the router settings that 2.4 GHz is on. If needed, give the 2.4 GHz band its own name. Also check that the computer isn't on a <b>guest</b> network.</div>
+</section>
+
+</main>
+
+<nav class="bottom">
+  <button class="big alt" id="back">◀ Back</button>
+  <div class="prog" id="progTxt"></div>
+  <button class="big" id="next">Next ▶</button>
+</nav>
+
+<script>
+/* ============ helpers ============ */
+const CANCEL = Symbol('cancel');
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+class Runner { constructor(){ this.run = 0; }
+  wait(ms, t){ return new Promise((res, rej) => setTimeout(() => this.run === t ? res() : rej(CANCEL), ms)); } }
+
+/* ============ Printer control panel ============ */
+const POS = { power: 105, wifi: 300, net: 395, bw: 520, color: 615, stop: 745 };
+const NAMES = { power: 'Power', wifi: 'Wi-Fi', net: 'Network status', bw: 'B&W copy', color: 'Color copy', stop: 'Stop' };
+const DOC = '<rect x="-10" y="-9" width="14" height="18" rx="1.5" class="ico" style="stroke-width:2.4"/><path d="M-6,-4 h6 M-6,0 h6 M-6,4 h6" class="ico" style="stroke-width:2"/><rect x="-13" y="-6" width="3" height="15" fill="#444"/>';
+const ICONS = {
+  power: '<path class="ico" d="M0,-13 V-1"/><path class="ico" d="M-8.5,-9 A12 12 0 1 0 8.5,-9"/>',
+  wifi: '<text x="0" y="6" text-anchor="middle" style="font:600 17px \'Segoe UI\',Arial,sans-serif;fill:#333">Wi-Fi</text>',
+  net: '<rect x="-12" y="-11" width="15" height="20" rx="2" class="ico" style="stroke-width:2.4"/><text x="-4.5" y="6" text-anchor="middle" style="font:800 15px Georgia,serif;fill:#333">i</text><path d="M7,-12 h6 v5 h-6Z M5,-1 h5 v4 h-5Z M12,-1 h5 v4 h-5Z M10,-7 v3 M7.5,-4 h7 M7.5,-4 v3 M14.5,-4 v3" class="ico" style="stroke-width:1.6"/>',
+  bw: DOC + '<path d="M9,-15 l4,4 l-4,4 l-4,-4Z" fill="none" stroke="#444" stroke-width="1.8"/>',
+  color: DOC + '<path d="M9,-15 l4,4 l-4,4 l-4,-4Z" fill="url(#cgID)" stroke="#444" stroke-width="1.2"/>',
+  stop: '<circle r="12" class="ico" style="stroke-width:2.6"/><path d="M-6,-4 L6,-4 L0,6Z" fill="none" stroke="#333" stroke-width="2.4" stroke-linejoin="round"/>'
+};
+let PANEL_N = 0;
+function panelMarkup(){
+  const gid = 'cg' + (++PANEL_N);
+  const btn = n => `<g class="btn" data-btn="${n}" transform="translate(${POS[n]},100)" role="button" aria-label="${NAMES[n]} button">
+     <circle r="46" fill="transparent"/><circle class="ring" r="44"/>${n === 'power' ? '<circle class="led" data-led="power" r="36"/>' : ''}<g class="press"><circle class="bcap" r="31"/>${ICONS[n]}</g><circle class="prg" r="44"/></g>
+     <text class="lbl" x="${POS[n]}" y="${n === 'net' ? 178 : 186}">${n === 'net' ? 'Network' : NAMES[n]}</text>${n === 'net' ? `<text class="lbl" x="${POS.net}" y="197">status</text>` : ''}`;
+  const finger = i => `<g class="fpos" data-f="${i}" style="opacity:0"><text class="finger" x="-20" y="0" dominant-baseline="hanging">👆</text></g>`;
+  const wifiIco = (x, y, phone) => `<g transform="translate(${x},${y})" class="ico" style="stroke-width:1.8">${phone
+     ? '<rect x="-10" y="-8" width="8" height="14" rx="1.5"/>' : '<path d="M-8,6 v-12 M-11,6 h6"/>'}<path d="M-3,-1 A7 7 0 0 1 9,-1 M0,2 A4 4 0 0 1 6,2"/></g>`;
+  return (`<svg class="panel" viewBox="0 0 900 205" aria-label="Drawing of the printer's control panel">
+  <defs><linearGradient id="cgID" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00b7eb"/><stop offset=".5" stop-color="#e5007e"/><stop offset="1" stop-color="#ffe100"/></linearGradient></defs>
+  <rect x="0" y="0" width="900" height="205" rx="18" fill="#fbfbfb"/>
+  <path d="M30,48 L790,48 Q815,48 830,66 L885,150 L80,150 Q48,150 40,118 Z" fill="#e9eaec" stroke="#b9bcc1" stroke-width="2.5"/>
+  ${wifiIco(172, 82, false)}${wifiIco(172, 118, true)}
+  <circle class="led" data-led="wifi" cx="205" cy="82" r="8"/>
+  <circle class="led" data-led="direct" cx="205" cy="118" r="8"/>
+  <text class="lbl" x="190" y="186">Wi-Fi lights</text>
+  ${btn('power')}${btn('wifi')}${btn('net')}${btn('bw')}${btn('color')}${btn('stop')}
+  <path d="M520,138 v6 h40 M575,144 h40 v-6" fill="none" stroke="#666" stroke-width="2"/><rect x="561" y="138" width="13" height="10" rx="1" fill="none" stroke="#666" stroke-width="2"/>
+  <circle class="led amber" data-led="ink" cx="815" cy="82" r="8"/>
+  <path d="M843,70 C838,78 835,83 835,87 A8 8 0 0 0 851,87 C851,83 848,78 843,70Z" fill="none" stroke="#444" stroke-width="2"/>
+  <circle class="led amber" data-led="paper" cx="815" cy="118" r="8"/>
+  <path d="M836,108 h11 l5,5 v15 h-16Z" fill="none" stroke="#444" stroke-width="2"/>
+  <text class="lbl" x="833" y="178">Ink /</text><text class="lbl" x="833" y="197">Paper</text>
+  ${finger(0)}${finger(1)}
+  </svg>`).replaceAll('cgID', gid);
+}
+class Panel extends Runner {
+  constructor(host){ super(); host.innerHTML = panelMarkup(); this.host = host; this.svg = $('svg', host);
+    this.held = {}; this.interactive = null;
+    $$('.btn', this.svg).forEach(b => {
+      const n = b.dataset.btn;
+      b.addEventListener('pointerdown', e => { if(!this.interactive) return; e.preventDefault(); b.setPointerCapture(e.pointerId); this._down(n); });
+      const up = () => { if(this.held[n]) this._up(n); };
+      b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up);
+    });
+    this.reset(); }
+  btn(n){ return $(`[data-btn="${n}"]`, this.svg); }
+  led(n, s='off'){ const e = $(`[data-led="${n}"]`, this.svg); e.classList.remove('on','blink','altA','altB'); if(s !== 'off') e.classList.add(s); }
+  leds(o){ for(const k in o) this.led(k, o[k]); }
+  hl(...ns){ $$('.btn', this.svg).forEach(b => b.classList.toggle('hl', ns.includes(b.dataset.btn))); }
+  finger(n, down=false, i=0){ const f = $(`[data-f="${i}"]`, this.svg);
+    if(!n){ f.style.opacity = 0; f.classList.remove('down'); return; }
+    f.setAttribute('transform', `translate(${POS[n]},113)`); f.style.opacity = 1; f.classList.toggle('down', down); }
+  prog(n, x){ const c = $('.prg', this.btn(n)); c.style.strokeDashoffset = 276.46 * (1 - x); }
+  reset(){ this.run++; this.interactive = null; this.held = {};
+    this.leds({ power:'on', wifi:'off', direct:'off', ink:'off', paper:'off' }); this.hl();
+    this.finger(null,0,0); this.finger(null,0,1);
+    $$('.btn', this.svg).forEach(b => { b.classList.remove('pressed'); this.prog(b.dataset.btn, 0); });
+    $$('.sheet', this.host).forEach(s => s.remove());
+    return this.run; }
+  async hold(n, ms, t, i=0, showRing=true){
+    this.finger(n, false, i); await this.wait(450, t);
+    this.finger(n, true, i); this.btn(n).classList.add('pressed');
+    const st = performance.now();
+    for(;;){ await this.wait(40, t); const x = Math.min(1, (performance.now() - st) / ms); if(showRing) this.prog(n, x); if(x >= 1) break; }
+    this.btn(n).classList.remove('pressed'); this.finger(n, false, i); this.prog(n, 0);
+    await this.wait(300, t); this.finger(null, false, i); }
+  tap(n, t, i=0){ return this.hold(n, 250, t, i, false); }
+  printSheet(text='📄 The printer prints a page'){ const d = document.createElement('div'); d.className = 'sheet'; d.textContent = text; this.host.appendChild(d); setTimeout(() => d.remove(), 3100); }
+  _down(n){ const st = performance.now(); const lim = (this.interactive.holdMs || {})[n] || 0;
+    this.held[n] = { st, reached:false }; this.btn(n).classList.add('pressed');
+    this.interactive.down && this.interactive.down(n);
+    const tick = () => { const h = this.held[n]; if(!h) return; const el = performance.now() - st;
+      if(lim){ this.prog(n, Math.min(1, el / lim)); if(el >= lim && !h.reached){ h.reached = true; this.interactive.reached && this.interactive.reached(n); } }
+      requestAnimationFrame(tick); };
+    requestAnimationFrame(tick); }
+  _up(n){ const h = this.held[n]; delete this.held[n]; this.btn(n).classList.remove('pressed'); this.prog(n, 0);
+    this.interactive && this.interactive.up && this.interactive.up(n, performance.now() - h.st, h.reached); }
+}
+
+/* ============ Generic SVG "art" demo (unboxing, ink, paper) ============ */
+class Art extends Runner {
+  constructor(host, markup){ super(); host.innerHTML = markup; this.svg = $('svg', host); this.init = {};
+    $$('[data-k]', this.svg).forEach(e => this.init[e.dataset.k] = { t: e.style.transform || '', o: e.style.opacity || '' }); this.reset(); }
+  el(k){ return $(`[data-k="${k}"]`, this.svg); }
+  set(k, transform, opacity){ const e = this.el(k); if(transform !== undefined && transform !== null) e.style.transform = transform; if(opacity !== undefined) e.style.opacity = opacity; }
+  hint(k, on=true){ $$('.hint', this.svg).forEach(h => h.classList.toggle('on', on && h.dataset.h === k)); }
+  reset(){ this.run++; $$('[data-k]', this.svg).forEach(e => { const i = this.init[e.dataset.k]; e.style.transform = i.t; e.style.opacity = i.o; });
+    $$('.hint', this.svg).forEach(h => h.classList.remove('on')); return this.run; }
+}
+
+/* unboxing art */
+const UNBOX_SVG = `<svg class="art" viewBox="0 0 640 330">
+  <rect x="0" y="290" width="640" height="40" fill="#e8dcc8"/>
+  <g data-k="printer">
+    <rect x="150" y="150" width="300" height="140" rx="12" fill="#f2f2f2" stroke="#999" stroke-width="3"/>
+    <rect x="150" y="135" width="300" height="25" rx="8" fill="#e4e4e4" stroke="#999" stroke-width="3"/>
+    <rect x="450" y="170" width="70" height="120" rx="8" fill="#e9e9e9" stroke="#999" stroke-width="3"/>
+    <rect x="200" y="240" width="200" height="14" rx="4" fill="#cfcfcf"/>
+    <rect x="180" y="190" width="170" height="22" rx="6" fill="#3b4047"/>
+  </g>
+  <g data-k="tape1" class="mv"><rect x="170" y="128" width="26" height="70" fill="#2e86de" opacity=".85" transform="rotate(-8 183 160)"/></g>
+  <g data-k="tape2" class="mv"><rect x="390" y="128" width="26" height="70" fill="#2e86de" opacity=".85" transform="rotate(8 403 160)"/></g>
+  <g data-k="foam" class="mv"><rect x="455" y="225" width="60" height="40" rx="4" fill="#fff" stroke="#bbb" stroke-dasharray="4 3"/><text x="485" y="250" text-anchor="middle" style="font:12px Segoe UI">foam</text></g>
+  <g data-k="cord" class="mv" style="opacity:0"><path d="M450,265 C540,265 560,300 600,280" stroke="#222" stroke-width="6" fill="none"/><rect x="590" y="240" width="34" height="50" rx="5" fill="#fff" stroke="#999" stroke-width="2"/><circle cx="602" cy="265" r="3"/><circle cx="612" cy="265" r="3"/></g>
+  <text data-k="tag" class="mv" x="320" y="60" text-anchor="middle" style="font:700 22px Segoe UI;fill:#a85400;opacity:0">Remove all tape and protective bits!</text>
+</svg>`;
+
+/* ink tank art */
+const INKCOL = [['BK','#1b1b1b'],['C','#00a7e1'],['M','#e5007e'],['Y','#ffd200']];
+const INK_SVG = `<svg class="art" viewBox="0 0 640 380">
+  <rect x="0" y="350" width="640" height="30" fill="#e8dcc8"/>
+  <rect x="20" y="160" width="330" height="190" rx="12" fill="#f2f2f2" stroke="#999" stroke-width="3"/>
+  <text x="185" y="260" text-anchor="middle" style="font:600 18px Segoe UI;fill:#999">printer</text>
+  <rect x="350" y="180" width="200" height="170" rx="10" fill="#e9e9e9" stroke="#999" stroke-width="3"/>
+  ${INKCOL.map(([n,c],i) => { const x = 368 + i*45; return `
+    <rect x="${x}" y="215" width="34" height="115" rx="4" fill="#fff" stroke="#888" stroke-width="2" opacity=".9"/>
+    <rect data-k="lvl${i}" class="inkfill" x="${x+3}" y="232" width="28" height="96" fill="${c}" style="transform:scaleY(.04)"/>
+    <line x1="${x}" y1="232" x2="${x+34}" y2="232" stroke="#555" stroke-width="2" stroke-dasharray="4 3"/>
+    <line x1="${x}" y1="318" x2="${x+34}" y2="318" stroke="#555" stroke-width="2" stroke-dasharray="4 3"/>
+    <rect x="${x+5}" y="337" width="24" height="12" rx="2" fill="${c}"/><text x="${x+17}" y="347" text-anchor="middle" style="font:700 9px Segoe UI;fill:${i===3?'#000':'#fff'}">${n}</text>
+    <rect data-k="cap${i}" class="mv" x="${x+6}" y="203" width="22" height="12" rx="3" fill="#555"/>`; }).join('')}
+  <text x="555" y="236" style="font:12px Segoe UI;fill:#555">full</text>
+  <rect data-k="cover" class="mv" x="350" y="180" width="200" height="42" rx="8" fill="#d6d6d6" stroke="#999" stroke-width="3"/>
+  <rect class="hint" data-h="cover" x="344" y="174" width="212" height="54" rx="10"/>
+  <g data-k="bottle" class="mv" style="opacity:0">
+    <rect x="0" y="0" width="34" height="90" rx="6" fill="#1b1b1b" data-k="bbody"/>
+    <rect x="9" y="-14" width="16" height="16" rx="3" fill="#777"/>
+    <text x="17" y="50" text-anchor="middle" style="font:700 12px Segoe UI;fill:#fff">BK</text>
+  </g>
+  <rect data-k="bcap" class="mv" x="0" y="0" width="22" height="18" rx="4" fill="#bbb" stroke="#777" style="opacity:0"/>
+  <text data-k="tag" x="320" y="40" text-anchor="middle" style="font:700 20px Segoe UI;fill:#0b5cb8"></text>
+</svg>`;
+
+/* paper art */
+const PAPER_SVG = `<svg class="art" viewBox="0 0 640 360">
+  <rect x="0" y="330" width="640" height="30" fill="#e8dcc8"/>
+  <rect data-k="support" class="mv" x="200" y="120" width="240" height="60" rx="6" fill="#d0d0d0" stroke="#999" stroke-width="3"/>
+  <rect data-k="paper" class="mv" x="245" y="40" width="150" height="120" fill="#fff" stroke="#888" stroke-width="2" style="opacity:0"/>
+  <rect data-k="guideL" class="mv" x="236" y="150" width="10" height="34" fill="#7a7a7a"/>
+  <rect data-k="guideR" class="mv" x="394" y="150" width="10" height="34" fill="#7a7a7a"/>
+  <rect x="140" y="170" width="360" height="160" rx="14" fill="#f2f2f2" stroke="#999" stroke-width="3"/>
+  <rect data-k="flap" class="mv" x="200" y="160" width="240" height="22" rx="5" fill="#bdbdbd" stroke="#888" stroke-width="2"/>
+  <rect x="500" y="195" width="70" height="135" rx="8" fill="#e9e9e9" stroke="#999" stroke-width="3"/>
+  <rect x="200" y="285" width="240" height="14" rx="4" fill="#bfbfbf"/>
+  <g data-k="tray" class="mv"><rect x="210" y="292" width="220" height="12" rx="3" fill="#9e9e9e"/></g>
+  <rect data-k="stopper" class="mv" x="300" y="300" width="40" height="8" rx="3" fill="#777" style="opacity:0"/>
+  <rect class="hint" data-h="flap" x="192" y="152" width="256" height="38" rx="8"/>
+  <rect class="hint" data-h="guides" x="226" y="142" width="188" height="50" rx="8"/>
+  <rect class="hint" data-h="tray" x="200" y="280" width="240" height="40" rx="8"/>
+  <text x="320" y="355" text-anchor="middle" style="font:13px Segoe UI;fill:#666">(the printer seen from the front)</text>
+  <text data-k="tag" x="320" y="28" text-anchor="middle" style="font:700 19px Segoe UI;fill:#0b5cb8"></text>
+</svg>`;
+
+/* ============ Demo wrapper with caption + buttons ============ */
+class Demo {
+  constructor(host, make, scripts){
+    host.innerHTML = `<div class="pwrap"></div><p class="cap"></p><div class="ctrls"></div>`;
+    this.dev = make($('.pwrap', host)); this.capEl = $('.cap', host); this.scripts = scripts;
+    const c = $('.ctrls', host);
+    scripts.forEach((s, i) => { const b = document.createElement('button');
+      b.className = 'big' + (i ? ' alt' : '') + (s.small ? ' small' : ''); b.textContent = s.label;
+      b.onclick = () => this.play(i); c.appendChild(b); });
+    this.say(scripts[0].idle || 'Press ▶ Show me to watch.');
+  }
+  say(h){ this.capEl.innerHTML = h; }
+  async play(i=0){ const t = this.dev.reset(); const s = this.scripts[i];
+    try { await s.fn(this.dev, t, h => this.say(h), this); } catch(e){ if(e !== CANCEL) throw e; } }
+  stop(){ this.dev.reset(); this.say(this.scripts[0].idle || 'Press ▶ Show me to watch.'); }
+}
+const P = h => new Panel(h);
+
+/* ============ Mock computer screen demo ============ */
+const CURSOR = '<svg viewBox="0 0 24 24"><path d="M3 2 L3 20 L8 15 L11.5 22 L14.5 20.6 L11 14 L18 14 Z" fill="#fff" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+class ScreenDemo extends Runner {
+  constructor(host, frames){ super(); this.f = frames;
+    host.innerHTML = `<div class="screen"><div class="stage"></div><div class="mcur">${CURSOR}</div></div><p class="cap"></p>
+      <div class="ctrls"><button class="big">▶ Show me</button><button class="big alt">⏮ Back to the beginning</button></div>`;
+    this.scr = $('.screen', host); this.stage = $('.stage', host); this.cur = $('.mcur', host); this.capEl = $('.cap', host);
+    const [play, rst] = $$('.ctrls button', host); play.onclick = () => this.play(); rst.onclick = () => { this.run++; this.go(0); };
+    this.stage.addEventListener('click', e => { if(e.target.closest('.tgt')){ this.run++; if(this.i < this.f.length - 1) this.go(this.i + 1); } });
+    this.go(0); }
+  go(i){ this.i = i; const fr = this.f[i]; this.stage.innerHTML = fr.html;
+    this.capEl.innerHTML = `<span class="stepn">${i + 1} of ${this.f.length}</span> ${fr.cap}`; }
+  async moveTo(el, t){ const s = this.scr.getBoundingClientRect(), r = el.getBoundingClientRect();
+    this.cur.style.left = (r.left - s.left + Math.min(r.width / 2, 60)) + 'px'; this.cur.style.top = (r.top - s.top + r.height / 2) + 'px';
+    await this.wait(1000, t); }
+  async click(t){ this.cur.classList.remove('clk'); void this.cur.offsetWidth; this.cur.classList.add('clk'); await this.wait(550, t); }
+  async play(){ const t = ++this.run;
+    try { this.go(0);
+      for(;;){ const fr = this.f[this.i]; await this.wait(1600, t);
+        if(fr.type){ const el = $(fr.type.sel, this.stage); await this.moveTo(el, t); await this.click(t);
+          el.classList.add('typing'); for(const ch of fr.type.text){ el.textContent += ch; await this.wait(190, t); }
+          el.classList.remove('typing'); await this.wait(700, t); }
+        const tg = $('.tgt', this.stage); if(!tg || this.i >= this.f.length - 1) break;
+        await this.moveTo(tg, t); await this.click(t); await this.wait(300, t); this.go(this.i + 1); }
+    } catch(e){ if(e !== CANCEL) throw e; } }
+  stop(){ this.run++; this.go(0); }
+}
+
+/* ---- Windows 11 + Chrome mock pieces ---- */
+const TRAY = (wifiTgt=false) => `<div class="tray"><div class="ti ${wifiTgt ? 'tgt' : ''}">📶 🔊</div><div class="ti" style="text-align:right;line-height:1.1">10:30<br>19/12/2026</div></div>`;
+const TASKBAR = (o={}) => `<div class="taskbar"><div class="tbi"><span class="wl"><i></i><i></i><i></i><i></i></span></div><div class="tbi">🔍</div><div class="tbi">📁</div>
+  <div class="tbi ${o.chrome ? 'tgt' : ''}"><span class="chrome"></span></div>${TRAY(o.wifi)}</div>`;
+const CHROME = (addr, page, o={}) => `<div class="desk"></div><div class="browser"><div class="ctabs"><div class="ctab">${o.tab || 'New Tab'}</div></div>
+  <div class="bbar">◀ ▶ ⟳ <div class="addr">${addr}</div><div class="dlicon ${o.dlTgt ? 'tgt' : ''}">${o.dl ? '⬇️' : ''}</div><span>⋮</span></div>
+  <div class="page">${page}</div></div>${o.extra || ''}${TASKBAR()}`;
+const PRN = 'EPSON L3250 Series';
+
+
+const C1_FRAMES = [
+  { cap: 'Epson\'s page for your printer opens in Chrome. Click the <b>Download</b> button (it may say <b>הורדה</b>). Wait a little.',
+    html: CHROME('support.epson.net/setupnavi', `<span class="ebar">EPSON</span><h2 style="margin:14px 0 8px">L3256</h2><p>Download and run the software to set up your printer.</p>
+      <span class="wbtn tgt" style="font-size:18px;padding:8px 22px">⬇ Download</span>`, { tab:'Epson Setup Navi' }) },
+  { cap: 'In <b>Chrome</b>, a small box appears at the <b>top right</b> with the Epson file. <b>Click on the file\'s name</b> to open it.',
+    html: CHROME('support.epson.net/setupnavi', `<span class="ebar">EPSON</span><h2 style="margin:14px 0 8px">L3256</h2>`,
+      { tab:'Epson Setup Navi', dl:true, extra:`<div class="dl"><b>Recent download history</b><div class="row tgt" style="margin-top:8px">📦 <span><b>Epson_Setup.exe</b><br><span class="muted">Done</span></span></div></div>` }) },
+  { cap: 'The screen goes dark and asks <i>"Do you want to allow this app to make changes to your device?"</i>. This is normal. Click <b>Yes</b>.',
+    html: CHROME('support.epson.net/setupnavi', '', { tab:'Epson Setup Navi', extra:`<div class="uac"><div class="box"><div class="muted" style="color:#bbb">User Account Control</div>
+      <div class="t">Do you want to allow this app to make changes to your device?</div>📦 Epson Setup<br><span style="color:#bbb;font-size:12px">Verified publisher: SEIKO EPSON CORPORATION</span>
+      <div class="bt"><span class="y tgt">Yes</span><span>No</span></div></div></div>` }) },
+  { cap: '✅ The Epson program opens. Press the big <b>Next ▶</b> button at the bottom of <i>this</i> guide to continue.',
+    html: `<div class="desk"></div><div class="inst"><div class="ih">EPSON · Install Navi</div><div class="ib"><h3 style="margin:0 0 8px">Welcome</h3>Let's set up your printer.</div><div class="if"><span class="wbtn">Next</span></div></div>${TASKBAR()}` }
+];
+const INST = (title, body, btn='Next', tgtBtn=true) => `<div class="desk"></div><div class="inst"><div class="ih">EPSON · Install Navi</div>
+  <div class="ib"><h3 style="margin:0 0 8px">${title}</h3>${body}</div><div class="if"><span class="wbtn gray">Back</span><span class="wbtn ${tgtBtn ? 'tgt' : ''}">${btn}</span></div></div>${TASKBAR()}`;
+const C2_FRAMES = [
+  { cap: 'Click the small box next to <b>"I agree"</b> to put a tick in it.',
+    html: INST('License Agreement', `<div style="height:70px;border:1px solid #ccc;padding:6px;font-size:12px;color:#666;overflow:hidden">Please read the following license agreement carefully…</div><div class="opt tgt" style="display:inline-block">☐ I agree</div>`, 'Next', false) },
+  { cap: 'Now click <b>Next</b>.',
+    html: INST('License Agreement', `<div style="height:70px;border:1px solid #ccc;padding:6px;font-size:12px;color:#666;overflow:hidden">Please read the following license agreement carefully…</div><div class="opt" style="display:inline-block">☑ I agree</div>`) },
+  { cap: 'If it asks about extra programs or updates, leave everything as it is and click <b>Next</b>. Installing takes a few minutes. ☕',
+    html: INST('Installing software', `<div style="background:#eee;border-radius:6px;height:18px;overflow:hidden"><div style="width:65%;height:100%;background:#0067c0"></div></div><p class="muted">Please wait…</p>`) },
+  { cap: 'When it says <b>"Select Your Connection"</b>, click <b>Wireless connection</b>. <u>Not</u> USB.',
+    html: INST('Select Your Connection', `<div class="opt tgt">📶 <b>Wireless connection</b></div><div class="opt">🔌 Direct USB connection</div><div class="opt">🖧 Wired LAN connection</div>`, 'Next', false) },
+  { cap: 'Click <b>Next</b>. The program now looks for the printer and connects it to your Wi-Fi <b>by itself</b>. Wait.',
+    html: INST('Select Your Connection', `<div class="opt" style="border-color:#0067c0;background:#eef4fc">📶 <b>Wireless connection</b> ✔</div><div class="opt">🔌 Direct USB connection</div><div class="opt">🖧 Wired LAN connection</div>`) },
+  { cap: 'If a <b>Windows Security</b> box pops up, click <b>Allow</b>. It lets the program talk to the printer.',
+    html: INST('Searching for the printer…', `<p class="muted">Please wait…</p>`, 'Next', false) + `<div class="fw"><div class="h">🛡️ Windows Security Alert</div><div class="b">Windows Defender Firewall has blocked some features of this app.<br><br>
+      <div style="display:flex;gap:10px;justify-content:flex-end"><span class="wbtn tgt">Allow</span><span class="wbtn gray">Cancel</span></div></div></div>` },
+  { cap: '<b>Only if it asks:</b> click <b>your Wi-Fi name</b> and type your <b>Wi-Fi password</b> carefully. Capital and small letters matter!',
+    type: { sel: '.typein', text: '••••••••••' },
+    html: INST('Wi-Fi settings', `<p>Network name (SSID):</p><div class="opt" style="border-color:#0067c0">📶 <b>Your-Home-WiFi</b></div><p>Password:</p><span class="inbox"><span class="typein" data-ph="type the password"></span></span>`) },
+  { cap: 'Click <b>Next</b> and wait. When it\'s done, the printer\'s <b>Wi-Fi light stays green</b>.',
+    html: INST('Wi-Fi settings', `<p>Network name (SSID):</p><div class="opt">📶 <b>Your-Home-WiFi</b></div><p>Password:</p><span class="inbox">••••••••••</span>`) },
+  { cap: '🎉 When it offers a <b>test print</b>, click <b>Print test page</b>, then <b>Finish</b>.',
+    html: INST('Setup complete', `<p style="font-size:18px">✅ The printer is connected and ready.</p><span class="wbtn tgt">🖨️ Print test page</span>`, 'Finish', false) },
+  { cap: '📄 A page comes out of the printer. <b>Click Finish. You did it!</b>',
+    html: INST('Setup complete', `<p style="font-size:18px">✅ The printer is connected and ready.</p><span class="wbtn gray">🖨️ Print test page</span>`, 'Finish', true) + '<div class="toast">📄 Test page printed!</div>' }
+];
+
+/* ============ Scripts ============ */
+const u1 = new Demo($('#d-u1'), h => new Art(h, UNBOX_SVG), [
+  { label: '▶ Show me', idle: 'Press ▶ to watch.', fn: async (a, t, say) => {
+    a.set('tag', null, 1); say('First: take off <b>all</b> the tape and protective bits. Check inside too.'); await a.wait(2200, t);
+    a.set('tape1', 'translate(-80px,-90px) rotate(-40deg)', 0); await a.wait(900, t);
+    a.set('tape2', 'translate(80px,-90px) rotate(40deg)', 0); await a.wait(900, t);
+    a.set('foam', 'translate(120px,40px)', 0); await a.wait(1200, t); a.set('tag', null, 0);
+    say('Then plug the power cord into the <b>back of the printer</b> and into the <b>wall socket</b>.'); a.set('cord', null, 1); await a.wait(2000, t);
+    say('✅ Done. The printer is ready for ink. <b>No cable</b> to the computer!'); } }
+]);
+
+const u2 = new Demo($('#d-u2'), h => new Art(h, INK_SVG), [
+  { label: '▶ Show me', idle: 'Press ▶ to watch how to fill the ink.', fn: async (a, t, say) => {
+    const tag = s => $('[data-k="tag"]', a.svg).textContent = s;
+    a.hint('cover'); tag('1. Open the ink tank cover'); say('Open the <b>ink tank cover</b> on the right side.'); await a.wait(1600, t);
+    a.hint(null); a.set('cover', 'translateY(-60px) rotate(-12deg)', .25); await a.wait(1300, t);
+    tag('2. Open the black tank\'s cap'); say('Open the little cap of the <b>black (BK)</b> tank.'); a.set('cap0', 'translate(-14px,-14px) rotate(-70deg)'); await a.wait(1600, t);
+    tag('3. Unscrew the bottle cap'); say('Hold the black bottle <b>standing up</b> and slowly unscrew its cap. Don\'t squeeze!');
+    a.set('bottle', 'translate(150px,60px)', 1); a.set('bcap', 'translate(156px,26px)', 1); await a.wait(1600, t);
+    a.set('bcap', 'translate(110px,10px) rotate(-90deg)', 1); await a.wait(1500, t);
+    tag('4. Upside down, into the tank'); say('Turn the bottle <b>upside down</b> and put it gently into the black tank\'s hole.');
+    a.set('bottle', 'translate(368px,100px) rotate(180deg)'); await a.wait(1500, t);
+    tag('5. Wait: it fills by itself'); say('<b>Wait.</b> The ink flows by itself and <b>stops by itself</b> at the top line. Don\'t squeeze.');
+    a.set('lvl0', 'scaleY(1)'); await a.wait(3800, t);
+    tag('6. Bottle out, caps closed'); say('Take the bottle out, put its cap back on, and <b>close the tank\'s cap</b> firmly.');
+    a.set('bottle', 'translate(150px,60px) rotate(0deg)'); await a.wait(1200, t); a.set('bcap', 'translate(156px,26px)'); await a.wait(1000, t);
+    a.set('bottle', null, 0); a.set('bcap', null, 0); a.set('cap0', 'none'); await a.wait(1200, t);
+    tag('7. Same for the other colors'); say('Do the same for <b>cyan, magenta and yellow</b>. Each bottle only fits its own colored hole.');
+    for(let i = 1; i < 4; i++){ a.set('cap' + i, 'translate(-14px,-14px) rotate(-70deg)'); await a.wait(500, t); a.set('lvl' + i, 'scaleY(1)'); await a.wait(1800, t); a.set('cap' + i, 'none'); await a.wait(500, t); }
+    tag('8. Close the cover'); a.set('cover', 'none', 1); say('✅ Close the ink tank cover. All four are full!'); } }
+]);
+
+const u3 = new Demo($('#d-u3'), P, [
+  { label: '▶ Show me', idle: 'Press ▶ to watch.', fn: async (p, t, say) => {
+    p.leds({ power:'off' }); p.hl('power'); say('Press the <b>Power</b> button once.'); await p.tap('power', t); p.hl();
+    p.led('power', 'blink'); say('The printer wakes up…'); await p.wait(2500, t);
+    p.leds({ power:'on', ink:'on', wifi:'altA', direct:'altB' }); say('The <b>power</b> button lights up and the <b>ink</b> light (next to the drop) stays on. The Wi-Fi lights take turns flashing (normal).'); await p.wait(3500, t);
+    p.hl('stop'); say('Now <b>press and hold</b> the <b>Stop</b> button and count to <b>five</b>…'); await p.hold('stop', 5000, t); p.hl();
+    p.led('power', 'blink'); say('The <b>power light blinks</b>. The printer is preparing the ink. <b>Wait about 11 minutes</b> and don\'t touch it.'); await p.wait(5000, t);
+    p.leds({ power:'on', ink:'off' }); say('✅ When the power light <b>stops blinking</b> and stays on, it\'s ready. Then press <b>Next ▶</b>.'); } }
+]);
+
+const u4 = new Demo($('#d-u4'), h => new Art(h, PAPER_SVG), [
+  { label: '▶ Show me', idle: 'Press ▶ to watch.', fn: async (a, t, say) => {
+    const tag = s => $('[data-k="tag"]', a.svg).textContent = s;
+    a.hint('flap'); tag('1. Flip the flap, lift the paper support'); say('At the <b>back top</b>: flip the small flap toward you and <b>lift the paper support</b>.'); await a.wait(1500, t);
+    a.set('flap', 'translateY(10px) scaleY(.6)'); a.set('support', 'translateY(-45px) scaleY(1.6)'); a.hint(null); await a.wait(1600, t);
+    a.hint('guides'); tag('2. Slide the side guides out'); say('Slide the two <b>side guides</b> all the way out.');
+    a.set('guideL', 'translateX(-40px)'); a.set('guideR', 'translateX(40px)'); await a.wait(1700, t); a.hint(null);
+    tag('3. Paper in the middle, short side down'); say('Put in about 10–20 sheets of A4 paper, <b>short side down</b>, in the <b>middle</b>.');
+    a.set('paper', 'translateY(-30px)', 1); await a.wait(400, t); a.set('paper', 'translateY(20px)', 1); await a.wait(1600, t);
+    tag('4. Guides in, touching the paper'); say('Slide the guides in so they <b>touch</b> the paper (not tight). Flip the flap back.');
+    a.set('guideL', 'none'); a.set('guideR', 'none'); await a.wait(1300, t); a.set('flap', 'none'); await a.wait(1100, t);
+    a.hint('tray'); tag('5. Front: pull out the tray'); say('At the <b>front</b>: pull out the paper tray and lift its little stopper.');
+    a.set('tray', 'translateY(18px) scaleX(1.05)'); await a.wait(1200, t); a.set('stopper', 'translateY(14px)', 1); await a.wait(1200, t); a.hint(null);
+    tag('✅ Ready to print'); say('✅ The paper is in. Part 1 is done!'); } }
+]);
+
+
+const c1 = new ScreenDemo($('#d-c1'), C1_FRAMES);
+const c2 = new ScreenDemo($('#d-c2'), C2_FRAMES);
+
+function holdWifiScript(){ return async (p, t, say) => {
+  p.hl('wifi'); say('Press the <b>Wi-Fi</b> button and <b>keep holding it</b>… one… two… three… four… five…');
+  await p.hold('wifi', 5000, t); p.hl();
+  p.leds({ wifi:'altA', direct:'altB' }); say('The two Wi-Fi lights now <b>take turns</b> flashing. Let go and go back to the computer.');
+  await p.wait(5000, t); p.leds({ wifi:'on', direct:'off' }); say('✅ The <b>Wi-Fi light stays green</b>. Connected!'); }; }
+const c3 = new Demo($('#d-c3'), P, [
+  { label: '🔗 "Turn on Wi-Fi Direct"', idle: 'Click the button below that matches what the computer asks.', fn: async (p, t, say) => {
+    p.hl('wifi','net'); say('<b>Hold down</b> the <b>Wi-Fi</b> button, and while holding it, also press the <b>Network status</b> button next to it…');
+    await Promise.all([p.hold('wifi', 4200, t, 0), (async () => { await p.wait(1200, t); await p.hold('net', 2600, t, 1, false); })()]);
+    p.hl(); p.leds({ wifi:'altA', direct:'altB' }); say('Keep both pressed until the two lights <b>take turns</b> flashing, then let go of both.');
+    await p.wait(4500, t); p.leds({ wifi:'off', direct:'on' }); say('✅ The <b>Wi-Fi Direct</b> light stays on. Go back to the computer and click Next.'); } },
+  { label: '📶 "Press the Wi-Fi button"', fn: holdWifiScript() },
+  { label: '📄 "Print a status sheet"', fn: async (p, t, say) => {
+    p.hl('net'); say('Press and <b>hold</b> the <b>Network status</b> button for about <b>7 seconds</b>…');
+    await p.hold('net', 7000, t); p.hl(); p.printSheet('📄 Network status sheet');
+    say('✅ A page prints with the printer\'s network details (and the Wi-Fi Direct password, if the computer asks for it).'); } }
+]);
+const c4 = new Demo($('#d-c4'), P, [
+  { label: '▶ What "connected" looks like', idle: 'Press ▶ to see.', fn: async (p, t, say) => {
+    p.leds({ wifi:'altA', direct:'altB' }); say('While it connects, the two lights take turns flashing…'); await p.wait(4500, t);
+    p.leds({ wifi:'on', direct:'off' }); p.printSheet('📄 Test page'); say('✅ <b>Wi-Fi light steady green = connected!</b> 🎉'); } },
+  { label: '⚠️ What "it didn\'t work" looks like', fn: async (p, t, say) => {
+    p.leds({ wifi:'altA', direct:'altB' }); say('Connecting…'); await p.wait(3500, t);
+    p.leds({ wifi:'blink', direct:'blink' }); say('❌ Both lights blink <b>together</b>: it didn\'t connect. No harm done.'); await p.wait(3500, t);
+    p.hl('wifi'); say('Press the <b>Wi-Fi</b> button <b>once</b> (short) to clear it…'); await p.tap('wifi', t); p.hl();
+    p.leds({ wifi:'off', direct:'off' }); say('Then press <b>◀ Back</b> and run the Epson program again. Also see <b>🆘 Something\'s wrong</b> at the top.'); } }
+]);
+
+/* help */
+const help = new Demo($('#d-help'), P, [{ label: '↺ Clear', idle: 'Pick a description below 👇', fn: async (p, t, say) => say('Pick a description below 👇') }]);
+const PATTERNS = [
+  ['Wi-Fi light steady green', { wifi:'on' }, '✅ <b>Connected to the Wi-Fi.</b> All good!'],
+  ['Wi-Fi + Wi-Fi Direct take turns flashing', { wifi:'altA', direct:'altB' }, '⏳ <b>Waiting to be set up / connecting.</b> That\'s normal before Part 2 is finished.'],
+  ['Wi-Fi + Wi-Fi Direct flash together', { wifi:'blink', direct:'blink' }, '❌ <b>Wi-Fi connection error.</b> Press the <b>Wi-Fi button once</b> to clear it, then run the Epson program again.'],
+  ['Only Wi-Fi Direct is on', { direct:'on' }, 'The printer is connected <b>directly</b> to the computer, not to the home Wi-Fi. Run the Epson program again (Part 2).'],
+  ['Power light blinking', { power:'blink' }, '⏳ The printer is <b>busy</b> (e.g. preparing ink). Wait until it stops blinking. Don\'t unplug it.'],
+  ['Ink light on (next to the 💧 drop)', { ink:'on' }, '💧 The first ink preparation isn\'t finished. Go to Part 1: "Turn it on and let it prepare the ink".'],
+  ['Paper light on (next to the 📄 page)', { paper:'on' }, '📄 <b>No paper</b> (or several sheets went in together). Load paper, then press the <b>B&amp;W copy</b> button to continue.'],
+  ['Paper light blinking', { paper:'blink' }, '📄 <b>Paper jam.</b> Gently pull out the stuck paper, then press the <b>B&amp;W copy</b> button.'],
+  ['Everything blinking', { power:'blink', wifi:'blink', direct:'blink', ink:'blink', paper:'blink' }, '⚠️ <b>Printer error.</b> Some tape or protective material may still be inside. Remove it, then turn the printer off and on again.'],
+  ['No lights at all', { power:'off' }, 'The printer is <b>off</b>. Check it\'s plugged in and press the <b>Power</b> button.']
+];
+const dec = $('#decoder');
+PATTERNS.forEach(([lbl, st, msg]) => { const b = document.createElement('button'); b.textContent = lbl;
+  b.onclick = () => { help.dev.reset(); help.dev.leds(st); help.say(msg); $$('button', dec).forEach(x => x.classList.toggle('on', x === b)); };
+  dec.appendChild(b); });
+const help2 = new Demo($('#d-help2'), P, [
+  { label: '📄 Print a connection report', idle: 'Two useful tricks. Press a button to see how.', fn: async (p, t, say) => {
+    p.hl('net'); say('Press the <b>Network status</b> button <b>once</b> (short press).'); await p.tap('net', t); p.hl(); p.printSheet('📄 Network connection report');
+    say('A page prints that says what\'s wrong, for example a wrong password or the router being too far away.'); } },
+  { label: '♻️ Erase Wi-Fi settings & start fresh', fn: async (p, t, say) => {
+    p.hl('power'); say('1. Turn the printer <b>off</b> with the Power button.'); await p.tap('power', t); p.hl(); p.led('power','off'); await p.wait(1500, t);
+    p.hl('net','power'); say('2. <b>Hold down</b> the <b>Network status</b> button, and while holding it, press the <b>Power</b> button…');
+    await Promise.all([p.hold('net', 4500, t, 0, false), (async () => { await p.wait(1200, t); await p.hold('power', 3000, t, 1, false); })()]);
+    p.hl(); p.led('power','on'); p.leds({ wifi:'altA', direct:'altB' }); say('3. When the two Wi-Fi lights <b>take turns</b> flashing, let go of both buttons.');
+    await p.wait(4000, t); p.leds({ wifi:'off', direct:'off' }); say('✅ When the Wi-Fi lights go <b>off</b>, the old settings are erased. Now do Part 2 again.'); } }
+]);
+
+/* ============ Navigation ============ */
+const FLOW = ['welcome','u1','u2','u3','u4','c1','c2','c3','c4','done'];
+const PART = { u1:['Part 1 · The printer',1,4], u2:['Part 1 · The printer',2,4], u3:['Part 1 · The printer',3,4], u4:['Part 1 · The printer',4,4],
+  c1:['Part 2 · Connect',1,4], c2:['Part 2 · Connect',2,4], c3:['Part 2 · Connect',3,4], c4:['Part 2 · Connect',4,4] };
+const AUTO = { u1, u2, u3, u4, c1, c2, c4 };
+const ALL = [u1, u2, u3, u4, c1, c2, c3, c4, help, help2];
+let cur = 'welcome', beforeHelp = null;
+function show(id){
+  ALL.forEach(d => d.stop());
+  cur = id; $$('.step').forEach(s => s.classList.toggle('active', s.dataset.id === id));
+  window.scrollTo({ top: 0 });
+  const back = $('#back'), next = $('#next'), pt = $('#progTxt');
+  back.classList.toggle('hidden', id === 'welcome');
+  if(id === 'help'){ next.classList.add('hidden'); back.textContent = '◀ Back to where I was'; pt.textContent = 'Help'; }
+  else { back.textContent = '◀ Back';
+    next.classList.toggle('hidden', id === 'welcome' || id === 'done');
+    next.textContent = id === 'c4' ? 'Finish ✔' : 'Next ▶';
+    pt.textContent = PART[id] ? `${PART[id][0]} · page ${PART[id][1]} of ${PART[id][2]}` : id === 'done' ? 'All done! 🎉' : 'Start'; }
+  if(AUTO[id]) setTimeout(() => AUTO[id].play(0), 600);
+}
+$$('[data-go]').forEach(b => b.onclick = () => show(b.dataset.go));
+$('#next').onclick = () => show(FLOW[FLOW.indexOf(cur) + 1]);
+$('#back').onclick = () => { if(cur === 'help'){ show(beforeHelp || 'welcome'); return; } show(FLOW[Math.max(0, FLOW.indexOf(cur) - 1)]); };
+$('#helpBtn').onclick = () => { if(cur !== 'help') beforeHelp = cur; show('help'); };
+$('#homeBtn').onclick = () => show('welcome');
+
+/* text size */
+let fs = 23; const setFs = v => { fs = Math.max(16, Math.min(34, v)); document.documentElement.style.setProperty('--fs', fs + 'px'); };
+$('#bigger').onclick = () => setFs(fs + 2); $('#smaller').onclick = () => setFs(fs - 2);
+
+/* 11-minute ink timer */
+let timerId = null;
+$('#inkTimer').onclick = () => {
+  clearInterval(timerId); const end = Date.now() + 11 * 60000; const bar = $('#timer'); bar.classList.remove('fin'); bar.classList.add('show');
+  $('.msg', bar).textContent = 'The printer is preparing the ink. Don\'t unplug it or open it. Have a cup of tea ☕';
+  const tick = () => { const s = Math.max(0, Math.round((end - Date.now()) / 1000));
+    $('.t', bar).textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+    if(s === 0){ clearInterval(timerId); bar.classList.add('fin');
+      $('.msg', bar).textContent = 'Time\'s up! Check the printer: when the power light stops blinking, press Next ▶ (load the paper).';
+      setTimeout(() => bar.classList.remove('show'), 60000); } };
+  tick(); timerId = setInterval(tick, 500); };
+
+show('welcome');
+</script>
+</body>
+</html>
